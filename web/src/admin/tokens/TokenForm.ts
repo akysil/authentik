@@ -18,6 +18,7 @@ import { CoreApi, IntentEnum, Token, User } from "@goauthentik/api";
 import { msg } from "@lit/localize";
 import { html, TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 
 const EXPIRATION_DURATION = 30 * 60 * 1000;
 
@@ -172,6 +173,7 @@ export class TokenForm extends ModelForm<Token, string> {
 
                 <input
                     id="expiration-date-input"
+                    data-original-date=${ifDefined(this.instance?.expires?.toISOString())}
                     type="datetime-local"
                     value=${this.expiresAt ? dateTimeLocal(this.expiresAt) : ""}
                     min=${dateTimeLocal(this.expirationMinimumDate)}

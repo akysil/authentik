@@ -155,6 +155,7 @@ export class EnrollmentTokenForm extends WithBrandConfig(ModelForm<EnrollmentTok
 
                 <input
                     id="expiration-date-input"
+                    data-original-date=${ifDefined(this.instance?.expires?.toISOString())}
                     type="datetime-local"
                     value=${this.expiresAt ? dateTimeLocal(this.expiresAt) : ""}
                     min=${dateTimeLocal(this.expirationMinimumDate)}

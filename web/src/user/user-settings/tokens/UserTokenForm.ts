@@ -87,6 +87,7 @@ export class UserTokenForm extends ModelForm<Token, string> {
 
                           <input
                               id="expiration-date-input"
+                              data-original-date=${ifDefined(this.instance?.expires?.toISOString())}
                               type="datetime-local"
                               value="${dateTimeLocal(expiringDate)}"
                               min="${dateTimeLocal(now)}"

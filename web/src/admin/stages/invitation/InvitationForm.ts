@@ -22,6 +22,7 @@ import YAML from "yaml";
 import { msg } from "@lit/localize";
 import { html, TemplateResult } from "lit";
 import { customElement } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 
 @customElement("ak-invitation-form")
 export class InvitationForm extends ModelForm<Invitation, string> {
@@ -147,6 +148,7 @@ export class InvitationForm extends ModelForm<Invitation, string> {
             ></ak-slug-input>
             <ak-form-element-horizontal label=${msg("Expires")} required name="expires">
                 <input
+                    data-original-date=${ifDefined(this.instance?.expires?.toISOString())}
                     type="datetime-local"
                     data-type="datetime-local"
                     class="pf-c-form-control"
